@@ -1,0 +1,177 @@
+/* =========================================================
+   Cágala — estilos (archivo externo, nada de CSS inline)
+   ========================================================= */
+
+/* Paleta (misma que la versión de referencia) */
+:root{
+  --cream:#fff6e8;
+  --ink:#2b1b12;
+  --brown:#6b4423;
+  --brown-dark:#4a2e17;
+  --gold:#f4c430;
+  --red-life:#e0483e;
+  --focus-ring:0 0 0 3px var(--gold);
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none;
+}
+
+/* La página ocupa SIEMPRE toda la pantalla, sin scroll */
+html,body{
+  margin:0;padding:0;
+  width:100%;height:100%;
+  overflow:hidden;
+  background:#1b120a;
+  font-family:'Trebuchet MS','Segoe UI',Verdana,sans-serif;
+  touch-action:none;               /* evita zoom/scroll con los dedos */
+  overscroll-behavior:none;        /* evita "pull to refresh" */
+}
+
+/* Contenedor a pantalla completa: [panel izq] [juego] [panel der] */
+.wrap{
+  position:fixed;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  gap:8px;
+  /* respeta el notch / bordes redondeados de los celulares */
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px)
+          env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+  background:radial-gradient(ellipse at center,#3a2413 0%,#1b120a 70%);
+}
+
+/* El tamaño del escenario lo calcula js/game.js (función resize) */
+.stage{
+  position:relative;
+  flex:0 0 auto;
+  overflow:hidden;
+  background:#6ec6ff;
+}
+.game-canvas{
+  display:block;
+  width:100%;height:100%;
+  touch-action:none;
+  background:#6ec6ff;
+}
+
+/* ===== Paneles laterales de controles (solo en pantallas táctiles) ===== */
+.side-panel{
+  display:none;
+  flex:0 0 88px;
+  width:88px;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  padding:12px 0;
+  z-index:5;
+}
+.wrap.touch-controls .side-panel{display:flex;}
+
+/* Botón redondo base (flechas) */
+.tbtn{
+  width:72px;height:72px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,246,232,.9);
+  border:3px solid var(--brown-dark);
+  color:var(--ink);font-size:28px;font-weight:bold;
+  box-shadow:0 5px 0 rgba(0,0,0,.35), 0 0 0 1px rgba(255,255,255,.2) inset;
+  transition:transform .05s, box-shadow .05s, background .1s;
+  touch-action:none;
+  cursor:pointer;
+}
+.tbtn:active,
+.tbtn.touch-active{
+  transform:translateY(4px) scale(.96);
+  box-shadow:0 1px 0 rgba(0,0,0,.3), 0 0 0 1px rgba(255,255,255,.2) inset;
+  background:rgba(255,246,232,1);
+}
+
+/* Botón de disparar (rojo, el más grande) */
+.btn-shoot{
+  width:88px;height:88px;
+  background:linear-gradient(180deg,rgba(224,72,62,.95),rgba(180,50,40,.95));
+  color:#fff;font-size:34px;
+  box-shadow:0 6px 0 rgba(140,30,20,.5), 0 0 0 1px rgba(255,255,255,.15) inset;
+}
+.btn-shoot:active,
+.btn-shoot.touch-active{
+  background:linear-gradient(180deg,rgba(224,72,62,1),rgba(180,50,40,1));
+  transform:translateY(5px) scale(.95);
+  box-shadow:0 2px 0 rgba(140,30,20,.5), 0 0 0 1px rgba(255,255,255,.15) inset;
+}
+
+/* Botón del poder especial (café) */
+.btn-ult{
+  width:64px;height:64px;
+  background:linear-gradient(180deg,rgba(139,90,43,.95),rgba(90,60,25,.95));
+  color:#fff;font-size:22px;
+  box-shadow:0 5px 0 rgba(70,45,15,.5), 0 0 0 1px rgba(255,255,255,.15) inset;
+}
+.btn-ult:active,
+.btn-ult.touch-active{
+  background:linear-gradient(180deg,rgba(139,90,43,1),rgba(90,60,25,1));
+  transform:translateY(4px) scale(.96);
+  box-shadow:0 1px 0 rgba(70,45,15,.5), 0 0 0 1px rgba(255,255,255,.15) inset;
+}
+
+/* ===== Botones pequeños: pausa / sonido / pantalla completa ===== */
+/* Van arriba a la izquierda, debajo de las vidas, para no tapar a la hormiga */
+.util-bar{
+  position:absolute;
+  left:10px;top:14%;
+  display:flex;gap:8px;
+  z-index:6;
+}
+.util-btn{
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  padding:0;
+  font-size:15px;color:var(--ink);cursor:pointer;
+  background:rgba(255,246,232,.55);
+  border:2px solid rgba(74,46,23,.7);
+  opacity:.75;
+  touch-action:manipulation;
+}
+.util-btn:hover{opacity:1;}
+.util-btn:active{transform:translateY(2px);opacity:1;}
+
+/* ===== Mensaje "gira tu dispositivo" (solo táctil en vertical) ===== */
+.rotate-msg{
+  display:none;
+  position:fixed;inset:0;z-index:999;
+  flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;padding:20px;text-align:center;
+  background:#1b120a;color:var(--cream);
+}
+.rotate-msg.force-show{display:flex;}
+.rotate-msg .icon{font-size:54px;animation:rot 1.6s ease-in-out infinite;}
+.rotate-msg h2{margin:0 0 4px;color:var(--gold);font-size:21px;letter-spacing:1px;}
+.rotate-msg p{margin:0;max-width:280px;font-size:14px;color:#e8d9c5;}
+@keyframes rot{0%,100%{transform:rotate(0deg);}50%{transform:rotate(-90deg);}}
+.wrap.force-hide{display:none;}
+
+/* ===== Accesibilidad ===== */
+.tbtn:focus-visible,
+.util-btn:focus-visible{
+  outline:none;
+  box-shadow:var(--focus-ring);
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+
+/* Celulares muy bajitos: botones un poco más chicos para que no se salgan */
+@media (max-height:360px){
+  .side-panel{gap:10px;}
+  .tbtn{width:60px;height:60px;font-size:24px;}
+  .btn-shoot{width:72px;height:72px;}
+  .btn-ult{width:54px;height:54px;}
+}

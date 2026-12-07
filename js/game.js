@@ -106,7 +106,6 @@ function updFly(e,dt,edt,dv,ready){
   e.x=u*u*u*e.sx+3*u*u*t*e.c1x+3*u*t*t*e.c2x+t*t*t*p3x;e.y=u*u*u*e.sy+3*u*u*t*e.c1y+3*u*t*t*e.c2y+t*t*t*p3y;
   if(!e.shot&&t>.42){e.shot=true;const c=['#555','#f6c617','#ff7a1a'][e.t];shoot(e,0,c);if(mod=='doble')shoot(e,.28,c)}}}
  else{e.x=e.fx+Math.sin(T+e.fx*.05)*10;e.y=e.fy;e.cd-=edt;
-  if(ready&&e.cd<=0){e.cd=rand(2.5,5)/df();if(Math.random()<.5)shoot(e,0,['#555','#f6c617','#ff7a1a'][e.t])}
   if(ready&&dv<2&&Math.random()<.15*df()*dt){e.diving=true;e.dT=0;e.shot=false;e.dd=rand(2.2,3)/(mod=='veloz'?1.5:1);e.sx=e.x;e.sy=e.y;e.c1x=e.x+rand(-90,90);e.c1y=H*.35;e.c2x=pl.x+rand(-60,60);e.c2y=H*.82}}}
 function updBoss(b,dt,edt){
  if(b.frz>0){b.frz-=dt;return}
